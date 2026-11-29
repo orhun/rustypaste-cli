@@ -46,6 +46,8 @@ pub struct PasteConfig {
     pub protected: Option<bool>,
     /// Expiration time for the link.
     pub expire: Option<String>,
+    /// Suffix to append to the uploaded URL (e.g. `?download=true`).
+    pub url_suffix: Option<String>,
     /// Filename.
     #[serde(skip_deserializing)]
     pub filename: Option<String>,
@@ -176,5 +178,21 @@ mod tests {
                 .map(|token| token.expose_secret()),
             Some(token.as_str())
         );
+    }
+
+    #[test]
+    fn parses_url_suffix_from_paste_config() {
+        let cfg: Config = toml::from_str(
+            r#"
+                [server]
+                address = "https://paste.example.com"
+
+                [paste]
+                url_suffix = "?download=true"
+            "#,
+        )
+        .expect("configuration should deserialize");
+
+        assert_eq!(cfg.paste.url_suffix.as_deref(), Some("?download=true"));
     }
 }
