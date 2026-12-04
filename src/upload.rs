@@ -222,13 +222,18 @@ impl<'a> Uploader<'a> {
                         "server returned invalid body (status code: {status})"
                     )))
                 } else if status.as_u16() == 200 {
+                    let url_suffix = self.config.paste.url_suffix.as_deref().unwrap_or_default();
                     let final_result = if response_text.lines().count() == 2 {
                         response_text
                             .split_once('\n')
-                            .map(|(first, second)| format!("{first} ({})", second.trim()))
+                            .map(|(first, second)| {
+                                format!("{}{url_suffix} ({})", first.trim(), second.trim())
+                            })
                             .unwrap_or(response_text)
-                    } else {
+                    } else if url_suffix.is_empty() {
                         response_text
+                    } else {
+                        format!("{}{url_suffix}", response_text.trim())
                     };
                     Ok(final_result)
                 } else {
@@ -569,6 +574,52 @@ mod tests {
             .expect("test should receive request headers")
             .to_ascii_lowercase()
             .contains("authorization: delete-secret"));
+        server.join().expect("test server should stop cleanly");
+    }
+
+    #[test]
+    fn upload_appends_url_suffix() {
+        let (address, server) = test_server("200 OK", "https://paste.example.com/file.txt\n");
+        let mut config = config(address);
+        config.paste.url_suffix = Some("?download=true".to_string());
+
+        let result = Uploader::new(&config).upload_stream("content".as_bytes()).1;
+
+        assert_eq!(
+            result.expect("upload should succeed"),
+            "https://paste.example.com/file.txt?download=true"
+        );
+        server.join().expect("test server should stop cleanly");
+    }
+
+    #[test]
+    fn protected_upload_appends_url_suffix_to_url_only() {
+        let (address, server) = test_server(
+            "200 OK",
+            "https://paste.example.com/file.txt\nsecret-password\n",
+        );
+        let mut config = config(address);
+        config.paste.protected = Some(true);
+        config.paste.url_suffix = Some("?download=true".to_string());
+
+        let result = Uploader::new(&config).upload_stream("content".as_bytes()).1;
+
+        assert_eq!(
+            result.expect("protected upload should succeed"),
+            "https://paste.example.com/file.txt?download=true (secret-password)"
+        );
+        server.join().expect("test server should stop cleanly");
+    }
+
+    #[test]
+    fn delete_does_not_append_url_suffix() {
+        let (address, server) = test_server("200 OK", "deleted\n");
+        let mut config = config(address);
+        config.paste.url_suffix = Some("?download=true".to_string());
+
+        let result = Uploader::new(&config).delete_file("file").1;
+
+        assert_eq!(result.expect("delete should succeed"), "deleted\n");
         server.join().expect("test server should stop cleanly");
     }
 }

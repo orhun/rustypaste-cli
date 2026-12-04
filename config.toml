@@ -15,6 +15,8 @@ delete_token_file = "~/example/delete-token"
 oneshot = false
 # Override the server's default expiration time.
 #expire = "10min"
+# Suffix to append to the uploaded URL.
+#url_suffix = "?download=true"
 
 [style]
 # Prettify the output.
