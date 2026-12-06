@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-06
+
+### Added
+- Add url_suffix option for uploaded URLs by @y2w8 in [#302](https://github.com/orhun/rustypaste-cli/pull/302)
+- Support named configuration profiles by @ychampion in [#296](https://github.com/orhun/rustypaste-cli/pull/296)
+- Support listing files urlencoded by @tessus in [#278](https://github.com/orhun/rustypaste-cli/pull/278)
+- Support protected files by @tessus in [#270](https://github.com/orhun/rustypaste-cli/pull/270)
+- Add rust-toolchain.toml; ci: remove targets by @tessus in [#267](https://github.com/orhun/rustypaste-cli/pull/267)
+- Support item_type in pretty list output by @tessus in [#258](https://github.com/orhun/rustypaste-cli/pull/258)
+
+### Changed
+- Replace unmaintained multipart with multipart_ng (RUSTSEC-2023-0050) by @CarloTUM in [#295](https://github.com/orhun/rustypaste-cli/pull/295)
+- Simplify handling of prettify by @tessus in [#279](https://github.com/orhun/rustypaste-cli/pull/279)
+- Mask authentication tokens by @ychampion in [#265](https://github.com/orhun/rustypaste-cli/pull/265)
+
+### Fixed
+- Isolate build caches by target and update the Windows GNU build image by @ychampion in [#297](https://github.com/orhun/rustypaste-cli/pull/297)
+- Migrate to ureq 3 by @ychampion in [#262](https://github.com/orhun/rustypaste-cli/pull/262)
+- Prefer explicit file args over implicit non-TTY stdin by @ticpu in [#261](https://github.com/orhun/rustypaste-cli/pull/261)
+
+### New Contributors
+- @y2w8 made their first contribution in [#302](https://github.com/orhun/rustypaste-cli/pull/302)
+- @ychampion made their first contribution in [#296](https://github.com/orhun/rustypaste-cli/pull/296)
+- @CarloTUM made their first contribution in [#295](https://github.com/orhun/rustypaste-cli/pull/295)
+- @ticpu made their first contribution in [#261](https://github.com/orhun/rustypaste-cli/pull/261)
+- @mergify[bot] made their first contribution in [#259](https://github.com/orhun/rustypaste-cli/pull/259)
+
 ## [0.10.0] - 2026-07-30
 
 ### Added
@@ -297,3 +324,30 @@ rpaste -ou https://example.com/some/long/url
 ## [0.1.1] - 2021-09-19
 
 Initial release.
+
+[0.11.0]: https://github.com/orhun/rustypaste-cli/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/orhun/rustypaste-cli/compare/v0.9.5...v0.10.0
+[0.9.5]: https://github.com/orhun/rustypaste-cli/compare/v0.9.4...v0.9.5
+[0.9.4]: https://github.com/orhun/rustypaste-cli/compare/v0.9.3...v0.9.4
+[0.9.3]: https://github.com/orhun/rustypaste-cli/compare/v0.9.2...v0.9.3
+[0.9.2]: https://github.com/orhun/rustypaste-cli/compare/v0.9.1...v0.9.2
+[0.9.1]: https://github.com/orhun/rustypaste-cli/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/orhun/rustypaste-cli/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/orhun/rustypaste-cli/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/orhun/rustypaste-cli/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/orhun/rustypaste-cli/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/orhun/rustypaste-cli/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/orhun/rustypaste-cli/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/orhun/rustypaste-cli/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/orhun/rustypaste-cli/compare/v0.1.11...v0.2.0
+[0.1.11]: https://github.com/orhun/rustypaste-cli/compare/v0.1.10...v0.1.11
+[0.1.10]: https://github.com/orhun/rustypaste-cli/compare/v0.1.9...v0.1.10
+[0.1.9]: https://github.com/orhun/rustypaste-cli/compare/v0.1.8...v0.1.9
+[0.1.8]: https://github.com/orhun/rustypaste-cli/compare/v0.1.7...v0.1.8
+[0.1.7]: https://github.com/orhun/rustypaste-cli/compare/v0.1.6...v0.1.7
+[0.1.6]: https://github.com/orhun/rustypaste-cli/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/orhun/rustypaste-cli/compare/v0.1.4...v0.1.5
+[0.1.4]: https://github.com/orhun/rustypaste-cli/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/orhun/rustypaste-cli/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/orhun/rustypaste-cli/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/orhun/rustypaste-cli/compare/v0.1.0...v0.1.1
