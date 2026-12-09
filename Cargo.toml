@@ -21,14 +21,14 @@ default = []
 use-native-certs = ["dep:rustls-native-certs"]
 
 [dependencies]
-serde = { version = "1.0.228", default-features = false, features = ["derive"] }
+serde = { version = "1.0.230", default-features = false, features = ["derive"] }
 secrecy = { version = "0.10.3", features = ["serde"] }
 toml = "1.1.2"
 thiserror = "2.0.18"
 getopts = "0.2.24"
-ureq = { version = "3.5.0", features = ["json"] }
+ureq = { version = "3.6.0", features = ["json"] }
 rustls-native-certs = { version = "0.8.4", optional = true }
-multipart = { package = "multipart_ng", version = "0.18.1", default-features = false, features = [
+multipart = { package = "multipart_ng", version = "0.18.2", default-features = false, features = [
   "client",
 ] }
 colored = "3.1.1"
