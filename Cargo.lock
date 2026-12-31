@@ -587,9 +587,9 @@ dependencies = [
 
 [[package]]
 name = "multipart_ng"
-version = "0.18.1"
+version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9be2246eb884185c3a396640492b883f30c30240a943d235df2691bee914f013"
+checksum = "f792043513ae6660b2be6bce63b0e7a4a1ead0b859a3173c7523584247a14277"
 dependencies = [
  "log",
  "mime",
@@ -797,7 +797,7 @@ dependencies = [
 
 [[package]]
 name = "rustypaste-cli"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "colored",
  "etcetera",
@@ -888,9 +888,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.150"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
